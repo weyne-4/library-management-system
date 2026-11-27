@@ -1,0 +1,14 @@
+ALTER TABLE "Book"
+ADD COLUMN "isbn" TEXT;
+
+UPDATE "Book"
+SET "isbn" = 'LEGACY-' || "id"::TEXT
+WHERE "isbn" IS NULL;
+
+ALTER TABLE "Book"
+ALTER COLUMN "isbn" SET NOT NULL;
+
+ALTER TABLE "Book"
+ADD COLUMN "totalCopies" INTEGER NOT NULL DEFAULT 1;
+
+CREATE UNIQUE INDEX "Book_isbn_key" ON "Book"("isbn");
