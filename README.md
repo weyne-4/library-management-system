@@ -32,6 +32,13 @@ genre data in each book. This keeps genre names normalized, avoids duplicating
 the same value across books, and lets the database enforce that every book
 belongs to an existing genre.
 
+## Library API
+
+The authentication, book, and genre API is under `api/src`. Build it with
+`pnpm run build:api`, then start it with `pnpm run start:api`. After changing
+the API Prisma schema, regenerate the client with
+`pnpm exec prisma generate --config api/prisma.config.ts`.
+
 ## Project setup
 
 ```bash
